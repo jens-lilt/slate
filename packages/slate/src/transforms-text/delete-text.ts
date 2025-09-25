@@ -172,6 +172,7 @@ export const deleteText: TextTransforms['delete'] = (editor, options = {}) => {
     // For certain scripts, deleting N character(s) backward should delete
     // N code point(s) instead of an entire grapheme cluster.
     // Therefore, the remaining code points should be inserted back.
+    // Arabic: \u0600-\u06FF
     // Bengali: \u0980-\u09FF
     // Thai: \u0E00-\u0E7F
     // Burmese (Myanmar): \u1000-\u109F
@@ -188,7 +189,7 @@ export const deleteText: TextTransforms['delete'] = (editor, options = {}) => {
       unit === 'character' &&
       removedText.length > 1 &&
       removedText.match(
-        /[\u0980-\u09FF\u0E00-\u0E7F\u1000-\u109F\u0900-\u097F\u1780-\u17FF\u0D00-\u0D7F\u0B00-\u0B7F\u0A00-\u0A7F\u0B80-\u0BFF\u0C00-\u0C7F]+/
+        /[\u0600-\u06FF\u0980-\u09FF\u0E00-\u0E7F\u1000-\u109F\u0900-\u097F\u1780-\u17FF\u0D00-\u0D7F\u0B00-\u0B7F\u0A00-\u0A7F\u0B80-\u0BFF\u0C00-\u0C7F]+/
       )
     ) {
       Transforms.insertText(
